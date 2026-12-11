@@ -129,3 +129,38 @@ fn HttpProtocolVersion parseProtocolVersion(String protocolVersion) {
 			return HTTP1_1;
 	}
 }
+
+enum HttpStatus : int
+{
+    200_OK,
+	201_Created,
+	202_Accepted,
+	204_No_Content,
+	300_Multiple_Choices,
+	301_Moved_Permanently,
+	302_Found,
+    400_Bad_Request,
+    401_Unauthorized,
+	402_Payment_Required,
+	403_Forbidden,
+	404_Not_Found,
+	405_Method_Not_Allowed,
+	406_Not_Acceptable,
+	408_Request_Timeout,
+    500_Internal_Server_Error,
+	501_Not_Implemented,
+	502_Bad_Gateway,
+	503_Service_Unavailable,
+	504_Gateway_Timeout,
+}
+
+
+// HTTP/1.1 200 OK
+struct HttpResponse
+{
+	HttpProtocolVersion version;
+	HttpStatus status;
+    String uri;
+	Headers headers;
+	String body;
+}
